@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "purpose": "Template only. Record an actual descope decision only after explicit user or authorized reviewer approval. Never treat this template as an approved decision.",
+  "decisions": []
+}

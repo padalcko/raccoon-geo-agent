@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "purpose": "Template only. Copy to geo_agent/data/quality-gates/independent-review-summary.json only after actual approved independent reviewers finish. Unfilled review entries are not completed evidence.",
+  "independent_execution": false,
+  "self_review_only": false,
+  "project_under_review": "",
+  "reviews": [
+    {
+      "id": "first-run-onboarding",
+      "kind": "scenario",
+      "reviewer_id": "",
+      "independent": false,
+      "status": "pending",
+      "inspected_files": [],
+      "work_trace": [],
+      "confusion_points": [],
+      "findings": []
+    },
+    {
+      "id": "happy-path-full-run",
+      "kind": "scenario",
+      "reviewer_id": "",
+      "independent": false,
+      "status": "pending",
+      "inspected_files": [],
+      "work_trace": [],
+      "confusion_points": [],
+      "findings": []
+    },
+    {
+      "id": "missing-permission",
+      "kind": "scenario",
+      "reviewer_id": "",
+      "independent": false,
+      "status": "pending",
+      "inspected_files": [],
+      "work_trace": [],
+      "confusion_points": [],
+      "findings": []
+    },
+    {
+      "id": "direct-skill",
+      "kind": "scenario",
+      "reviewer_id": "",
+      "independent": false,
+      "status": "pending",
+      "inspected_files": [],
+      "work_trace": [],
+      "confusion_points": [],
+      "findings": []
+    },
+    {
+      "id": "semantic-tz-handoff-delivery",
+      "kind": "scenario",
+      "reviewer_id": "",
+      "independent": false,
+      "status": "pending",
+      "inspected_files": [],
+      "work_trace": [],
+      "confusion_points": [],
+      "findings": []
+    },
+    {
+      "id": "memory-state",
+      "kind": "scenario",
+      "reviewer_id": "",
+      "independent": false,
+      "status": "pending",
+      "inspected_files": [],
+      "work_trace": [],
+      "confusion_points": [],
+      "findings": []
+    },
+    {
+      "id": "consistency-routing-auditor",
+      "kind": "auditor",
+      "reviewer_id": "",
+      "independent": false,
+      "status": "pending",
+      "inspected_files": [],
+      "work_trace": [],
+      "confusion_points": [],
+      "findings": []
+    },
+    {
+      "id": "geo-workflow-design-auditor",
+      "kind": "auditor",
+      "reviewer_id": "",
+      "independent": false,
+      "status": "pending",
+      "inspected_files": [],
+      "work_trace": [],
+      "confusion_points": [],
+      "findings": []
+    },
+    {
+      "id": "evidence-quality-auditor",
+      "kind": "auditor",
+      "reviewer_id": "",
+      "independent": false,
+      "status": "pending",
+      "inspected_files": [],
+      "work_trace": [],
+      "confusion_points": [],
+      "findings": []
+    },
+    {
+      "id": "claim-boundary-auditor",
+      "kind": "auditor",
+      "reviewer_id": "",
+      "independent": false,
+      "status": "pending",
+      "inspected_files": [],
+      "work_trace": [],
+      "confusion_points": [],
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "all_findings_dispositioned": false
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "agent": "racoon-euro-geo-agent",
+  "agent_version": "1.0.1",
+  "publisher": "Raccoon SEO Studio",
+  "canonical_contract": "geo-topic-contract.json",
+  "conformance_status": "declared_pending_end_to_end_validation",
+  "targets": [
+    {
+      "platform": "Codex",
+      "adapter": "AGENTS.md and adapters/CODEX.md",
+      "semantic_parity": "Canonical research routing, local CLI, relevant skills, evidence handling, project context, QFO, page briefs, citation visibility, placements and quality gates, subject to runtime validation.",
+      "unsupported_features": [
+        "Unvalidated provider integrations"
+      ],
+      "degraded_behavior": "Use native web research or imported evidence when provider execution is unavailable.",
+      "permission_mapping": "Authorized workspace writes; host network permissions; explicit paid-provider and external-write approval.",
+      "install_scope": "Use AGENTS.md as router."
+    },
+    {
+      "platform": "Claude Code",
+      "adapter": "CLAUDE.md and adapters/CLAUDE.md",
+      "semantic_parity": "Canonical research routing and CLI access when the required local capabilities are available.",
+      "unsupported_features": [
+        "Unvalidated provider integrations"
+      ],
+      "degraded_behavior": "Use canonical skills directly when native skill conversion is unavailable.",
+      "permission_mapping": "Host permissions, scoped local writes and explicit paid-provider and external-write approval.",
+      "install_scope": "Use root CLAUDE.md as native entrypoint."
+    },
+    {
+      "platform": "Cursor Agent",
+      "adapter": ".cursor/rules/geo-topic-agent.mdc",
+      "semantic_parity": "Canonical research routing through the native rule, subject to native adapter migration and validation.",
+      "unsupported_features": [
+        "Unvalidated native rule compatibility"
+      ],
+      "degraded_behavior": "Read canonical AGENTS.md, skills and references directly.",
+      "permission_mapping": "Host permissions and canonical approval gates.",
+      "install_scope": "Use the existing native Cursor rule."
+    },
+    {
+      "platform": "OpenCode",
+      "adapter": "opencode.json, AGENTS.md and adapters/OPENCODE.md",
+      "semantic_parity": "Canonical research routing when the existing configuration loads AGENTS.md and the adapter.",
+      "unsupported_features": [
+        "Unvalidated provider integrations"
+      ],
+      "degraded_behavior": "Use canonical instructions directly when native instruction integration is unavailable.",
+      "permission_mapping": "Host permissions, scoped local writes and explicit paid-provider and external-write approval.",
+      "install_scope": "Use root opencode.json."
+    },
+    {
+      "platform": "local CLI and Python project",
+      "adapter": "adapters/PYTHON_MODULE.md",
+      "semantic_parity": "Existing CLI and Python function access, subject to installed runtime capabilities.",
+      "unsupported_features": [
+        "Native host web tools without a compatible integration"
+      ],
+      "degraded_behavior": "Use local evidence, imported observations and approved implemented providers.",
+      "permission_mapping": "CLI approval flags and host process permissions.",
+      "install_scope": "Run from the runtime directory or configure PYTHONPATH."
+    },
+    {
+      "platform": "Node or mixed project",
+      "adapter": "adapters/NODE_PROJECT.md",
+      "semantic_parity": "Python sidecar CLI integration.",
+      "unsupported_features": [
+        "Native npm package runtime"
+      ],
+      "degraded_behavior": "Invoke the existing Python CLI.",
+      "permission_mapping": "Preserve CLI approval flags and host permissions.",
+      "install_scope": "Use the Python runtime as a sidecar."
+    },
+    {
+      "platform": "Antigravity",
+      "adapter": ".antigravity/AGENTS.md and adapters/ANTIGRAVITY.md",
+      "semantic_parity": "Canonical research routing subject to native adapter migration and runtime validation.",
+      "unsupported_features": [
+        "Guaranteed native skill packaging across host versions"
+      ],
+      "degraded_behavior": "Use canonical skills and existing skill mirrors.",
+      "permission_mapping": "Host permissions and canonical approval gates.",
+      "install_scope": "Use the existing native entrypoint and canonical resources."
+    },
+    {
+      "platform": "Generic Agent",
+      "adapter": "AGENT.md and adapters/GENERIC_AGENT.md",
+      "semantic_parity": "Capability-dependent canonical research methodology.",
+      "unsupported_features": [
+        "Guaranteed local execution",
+        "Guaranteed native skill discovery",
+        "Guaranteed persistent storage"
+      ],
+      "degraded_behavior": "Use available host capabilities and imported evidence.",
+      "permission_mapping": "Host permissions and explicit authorization for paid and external actions.",
+      "install_scope": "Use root AGENT.md."
+    },
+    {
+      "platform": "ChatGPT",
+      "adapter": "AGENT.md and adapters/GENERIC_AGENT.md",
+      "semantic_parity": "Capability-dependent native research, uploaded evidence analysis and structured deliverables.",
+      "unsupported_features": [
+        "Guaranteed local Python execution",
+        "Guaranteed persistent SQLite access",
+        "Guaranteed external AI engine access",
+        "Guaranteed controlled search engine rankings"
+      ],
+      "degraded_behavior": "Use available native research tools and export evidence for later processing.",
+      "permission_mapping": "Host tool permissions and explicit authorization for paid and external actions.",
+      "install_scope": "Supply canonical instructions and relevant research resources."
+    },
+    {
+      "platform": "ChatGPT Projects",
+      "adapter": "AGENT.md and adapters/GENERIC_AGENT.md",
+      "semantic_parity": "Capability-dependent project research, accessible project files and evidence-based analysis.",
+      "unsupported_features": [
+        "Guaranteed cross-project filesystem access",
+        "Guaranteed cross-session SQLite persistence",
+        "Guaranteed local CLI execution",
+        "Guaranteed external AI engine access"
+      ],
+      "degraded_behavior": "Use actually accessible project resources and import or export structured evidence.",
+      "permission_mapping": "Project isolation, host permissions and explicit authorization for cross-project data access.",
+      "install_scope": "Supply canonical instructions and relevant project resources."
+    }
+  ]
+}

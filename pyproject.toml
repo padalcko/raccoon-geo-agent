@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "racoon-euro-geo-agent"
+version = "1.0.1"
+description = "Open-source SEO, GEO and AEO research agent developed in Ukraine by Raccoon SEO Studio."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "Raccoon SEO Studio" }]
+keywords = ["seo", "geo", "aeo", "analytics", "research"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Internet :: WWW/HTTP :: Site Management",
+]
+
+[project.urls]
+Homepage = "https://raccoon-studio.com.ua/"
+Source = "https://github.com/padalcko/raccoon-geo-agent"
+
+[tool.setuptools]
+packages = ["geo_topic_agent"]

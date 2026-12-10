@@ -1,0 +1,2127 @@
+{
+  "version": "1.0.1",
+  "observation_contract": {
+    "required_fields": [
+      "status",
+      "summary",
+      "items",
+      "evidence_refs",
+      "next_valid_actions"
+    ],
+    "status_values": [
+      "success",
+      "blocked",
+      "invalid_args",
+      "timeout",
+      "quality_fail",
+      "error",
+      "skipped"
+    ]
+  },
+  "tools": [
+    {
+      "id": "setup_environment",
+      "command": "python -m geo_topic_agent.cli setup",
+      "purpose": "Execute setup within confirmed scope using implemented capabilities and traceable evidence.",
+      "risk_class": "local_read_write",
+      "side_effects": [
+        "creates geo_agent/config",
+        "creates geo_agent/reports/ADAPTATION_REPORT.md",
+        "writes geo_agent/runtime/runtime-profile.json",
+        "writes geo_agent/runtime/birth-plan.json",
+        "may move inactive native entrypoints/adapters to geo_agent/runtime/inactive-adapters when --apply-runtime-adaptation is approved and runtime is known",
+        "may create .env.example if missing",
+        "copies final evidence templates to geo_agent/data/import/final_evidence"
+      ],
+      "permission_gate": "allowed in target project; no network and no secret printing; inactive adapter movement requires explicit --runtime value or high-confidence detection plus --apply-runtime-adaptation; never move license, canonical router, skills, references, templates, schemas, state, memory, or package code",
+      "timeout_seconds": 60,
+      "retry_policy": "fix filesystem permissions or run from intended project root",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "scan_neighbors": {
+            "type": "boolean",
+            "default": false
+          },
+          "runtime": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "codex",
+              "claude",
+              "cursor",
+              "opencode",
+              "antigravity",
+              "generic",
+              "cli",
+              "node"
+            ],
+            "default": "auto"
+          },
+          "apply_runtime_adaptation": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "zero unless an explicit approval ledger records provider/request/URL budget and scope"
+    },
+    {
+      "id": "init_project_context",
+      "command": "python -m geo_topic_agent.cli init-project",
+      "purpose": "Capture project context and distinguish confirmed queries from analytical expansions. Do not pause an authorized autonomous workflow for semantic approval; formal measurements and paid collection still require confirmed query scope.",
+      "risk_class": "local_read_write",
+      "side_effects": [
+        "writes PROJECT_CONTEXT.md",
+        "writes project_context.json",
+        "updates config"
+      ],
+      "permission_gate": "allowed for user-supplied facts; does not fetch pages, does not check robots/sitemap/user agents, and does not create ACCESSIBILITY_AUDIT.md",
+      "timeout_seconds": 30,
+      "retry_policy": "continue available free research with labeled analytical expansions; confirm query scope before paid collection or formal comparative measurement",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "domain": {
+            "type": "string",
+            "default": ""
+          },
+          "brand": {
+            "type": "string",
+            "default": ""
+          },
+          "brand_variants": {
+            "type": "string",
+            "description": "Semicolon/comma/newline separated confirmed brand spellings, aliases, transliterations, domain spellings, and product aliases.",
+            "default": ""
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "region": {
+            "type": "string",
+            "default": ""
+          },
+          "language": {
+            "type": "string",
+            "default": ""
+          },
+          "engines": {
+            "type": "string",
+            "default": "google"
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "url_citation",
+              "brand_as_solution",
+              "both"
+            ],
+            "default": "both"
+          },
+          "competitors": {
+            "type": "string",
+            "default": ""
+          },
+          "pages": {
+            "type": "string",
+            "default": ""
+          },
+          "products": {
+            "type": "string",
+            "default": ""
+          },
+          "documents": {
+            "type": "string",
+            "default": ""
+          },
+          "allow_site_discovery": {
+            "type": "boolean",
+            "default": false
+          },
+          "context_notes": {
+            "type": "string",
+            "default": ""
+          },
+          "cluster_queries": {
+            "type": "string",
+            "description": "Semicolon/comma/newline separated user semantic cluster queries for this topic.",
+            "default": ""
+          },
+          "cluster_queries_file": {
+            "type": "string",
+            "description": "TXT or CSV file with semantic cluster queries.",
+            "default": ""
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, brand_variants confirmation state, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "collect_project_context",
+      "command": "python -m geo_topic_agent.cli collect-context",
+      "purpose": "Collect bounded product and business context from authorized public pages or local sources without running technical accessibility checks. In an authorized autonomous run this stage proceeds without intermediate approval.",
+      "risk_class": "local_read_write; external_public_read_when_network_approved",
+      "side_effects": [
+        "writes PROJECT_CONTEXT.md",
+        "writes project_context.json",
+        "writes project_context_site_discovery.json",
+        "writes project_context_pages.csv",
+        "updates config and STATE.md"
+      ],
+      "permission_gate": "bounded public read-only collection is allowed within the authorized research request; local sources are allowed; no robots/sitemap/user-agent/WAF/accessibility checks and no external writes",
+      "timeout_seconds": 180,
+      "retry_policy": "continue independent local research when public collection is unavailable and record lower assurance",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "domain": {
+            "type": "string",
+            "default": ""
+          },
+          "brand": {
+            "type": "string",
+            "default": ""
+          },
+          "brand_variants": {
+            "type": "string",
+            "description": "Semicolon/comma/newline separated confirmed brand spellings, aliases, transliterations, domain spellings, and product aliases.",
+            "default": ""
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "region": {
+            "type": "string",
+            "default": ""
+          },
+          "language": {
+            "type": "string",
+            "default": ""
+          },
+          "engines": {
+            "type": "string",
+            "default": "google"
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "url_citation",
+              "brand_as_solution",
+              "both"
+            ],
+            "default": "both"
+          },
+          "competitors": {
+            "type": "string",
+            "default": ""
+          },
+          "pages": {
+            "type": "string",
+            "default": ""
+          },
+          "products": {
+            "type": "string",
+            "default": ""
+          },
+          "documents": {
+            "type": "string",
+            "default": ""
+          },
+          "allow_site_discovery": {
+            "type": "boolean",
+            "default": false
+          },
+          "context_notes": {
+            "type": "string",
+            "default": ""
+          },
+          "cluster_queries": {
+            "type": "string",
+            "description": "Semicolon/comma/newline separated user semantic cluster queries for this topic.",
+            "default": ""
+          },
+          "cluster_queries_file": {
+            "type": "string",
+            "description": "TXT or CSV file with semantic cluster queries.",
+            "default": ""
+          },
+          "network_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "site_html_dir": {
+            "type": "string",
+            "default": ""
+          },
+          "max_pages": {
+            "type": "integer",
+            "default": 30
+          },
+          "timeout": {
+            "type": "integer",
+            "default": 12
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "artifact_fields": [
+          "brand_surface",
+          "value_proposition_snippets",
+          "product_snippets",
+          "pricing_payment_snippets",
+          "trial_delivery_snippets",
+          "limitations_snippets",
+          "trust_snippets",
+          "conversion_actions",
+          "important_pages",
+          "open_questions"
+        ]
+      },
+      "result_size_limit": "stdout observation is bounded; detailed page rows in CSV and compact site discovery JSON",
+      "audit_policy": "record pages reviewed, page types, source of each page, open questions, network/html-source mode, brand variant status, and that accessibility audit was separate; autonomous orchestration may run accessibility tasks later in the same authorized run",
+      "token_budget": "N/A for deterministic local CLI; model may later synthesize the evidence but must not invent facts",
+      "cost_budget": "zero unless public site network fetches are approved; no paid providers are used",
+      "post_success_next_actions": [
+        "review_project_context",
+        "offer_site_and_target_page_audit",
+        "run_site_audit_if_user_approves",
+        "run_target_page_llm_access_audit_if_user_approves",
+        "then_collect_topic_and_semantic_cluster"
+      ]
+    },
+    {
+      "id": "audit_accessibility",
+      "command": "python -m geo_topic_agent.cli audit-access",
+      "purpose": "Check or prepare a checklist-style site accessibility audit for robots, sitemap, HTTP status, raw HTML, main content, WAF/captcha signs, and bot access using full HTTP User-Agent strings while keeping robots tokens separate.",
+      "risk_class": "local_write; external_public_read_when_network_approved",
+      "side_effects": [
+        "writes ACCESSIBILITY_AUDIT.md",
+        "optionally fetches public URLs when --network-approved is used"
+      ],
+      "permission_gate": "network fetch requires explicit approval for domain and user-agent matrix",
+      "timeout_seconds": 120,
+      "retry_policy": "retry only failed public reads after checking approval and timeout",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "domain": {
+            "type": "string",
+            "default": ""
+          },
+          "network_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "timeout": {
+            "type": "integer",
+            "default": 12
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, checklist statuses ([OK]/[WARN]/[CRIT]/[SKIP]), robots_token versus full http_user_agent, critical/warning rows, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "llm_accessibility_audit",
+      "command": "python -m geo_topic_agent.cli llm-access-audit",
+      "purpose": "Audit one exact page for robots.txt permissions, ordinary server access, deep HTML/code access-barrier classification, LLM/search/agent access using full HTTP User-Agent strings, rendered screenshot availability, clean LLM-style content extraction, block parity, and commercial content correctness; separate page-level blocks from form-only captcha protection.",
+      "risk_class": "local_read_write; external_public_read_when_network_approved; optional_browser_render",
+      "side_effects": [
+        "writes LLM_ACCESSIBILITY_AUDIT.md",
+        "writes llm_accessibility_audit.json",
+        "writes raw baseline HTML and clean extracted content",
+        "optionally writes rendered screenshot and rendered text when Playwright is available and --render is used",
+        "optionally fetches public URLs when --network-approved is used"
+      ],
+      "permission_gate": "network fetch/render requires explicit approval for the exact URL, bounded user-agent matrix, timeout, and no WAF/captcha bypass; the tool must inspect HTML/code context and distinguish page_block from form_protection_only before reporting block risk; Playwright render is optional and records blocked_missing_playwright when unavailable",
+      "timeout_seconds": 300,
+      "retry_policy": "do not bypass robots, WAF, captcha, login, or paywall; retry only after user-approved site/WAF/robots changes or timeout adjustment",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "url": {
+            "type": "string"
+          },
+          "network_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "render": {
+            "type": "boolean",
+            "default": false
+          },
+          "timeout": {
+            "type": "integer",
+            "default": 20
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout observation is bounded; durable details are stored in Markdown/JSON plus raw HTML/text/screenshot artifacts under geo_agent/data/raw/llm-accessibility/<run_id>/",
+      "audit_policy": "record URL, network approval state, checklist statuses ([OK]/[WARN]/[CRIT]/[SKIP]), robots matrix, baseline result, full http_user_agent LLM matrix, content extraction refs, render refs, parity warnings, commercial warnings, and next valid actions; short robots tokens must not be used as HTTP User-Agent headers",
+      "token_budget": "N/A for deterministic local CLI; any later visual/human review uses the report and screenshot path only",
+      "cost_budget": "zero external API cost; public HTTP/render requests only after explicit approval"
+    },
+    {
+      "id": "run_topic_workflow",
+      "command": "python -m geo_topic_agent.cli run-topic",
+      "purpose": "Run free one-topic analysis and local planning from confirmed queries or explicitly labeled analytical expansions. Analytical expansions never authorize paid collection or formal comparative measurement.",
+      "risk_class": "local_read_write; external_paid_or_metered_read only if future provider adapter is explicitly approved",
+      "side_effects": [
+        "writes reports and processed CSV/JSON artifacts under geo_agent"
+      ],
+      "permission_gate": "authorized local/public read-only research proceeds autonomously; paid collection requires provider, query, market, language and budget approval",
+      "timeout_seconds": 180,
+      "retry_policy": "fix input CSV/config; do not retry live provider calls without renewed approval",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "domain": {
+            "type": "string",
+            "default": ""
+          },
+          "brand": {
+            "type": "string",
+            "default": ""
+          },
+          "brand_variants": {
+            "type": "string",
+            "description": "Semicolon/comma/newline separated confirmed brand spellings, aliases, transliterations, domain spellings, and product aliases.",
+            "default": ""
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "region": {
+            "type": "string",
+            "default": ""
+          },
+          "language": {
+            "type": "string",
+            "default": ""
+          },
+          "engines": {
+            "type": "string",
+            "default": "google"
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "url_citation",
+              "brand_as_solution",
+              "both"
+            ],
+            "default": "both"
+          },
+          "competitors": {
+            "type": "string",
+            "default": ""
+          },
+          "pages": {
+            "type": "string",
+            "default": ""
+          },
+          "products": {
+            "type": "string",
+            "default": ""
+          },
+          "documents": {
+            "type": "string",
+            "default": ""
+          },
+          "allow_site_discovery": {
+            "type": "boolean",
+            "default": false
+          },
+          "context_notes": {
+            "type": "string",
+            "default": ""
+          },
+          "cluster_queries": {
+            "type": "string",
+            "description": "Semicolon/comma/newline separated user semantic cluster queries for this topic.",
+            "default": ""
+          },
+          "cluster_queries_file": {
+            "type": "string",
+            "description": "TXT or CSV file with semantic cluster queries.",
+            "default": ""
+          },
+          "seed_queries": {
+            "type": "string",
+            "description": "Legacy alias for --cluster-queries; do not use as a separate query source.",
+            "default": ""
+          },
+          "serp_csv": {
+            "type": "string",
+            "default": ""
+          },
+          "ai_csv": {
+            "type": "string",
+            "default": ""
+          },
+          "collect_live_serp": {
+            "type": "boolean",
+            "default": false
+          },
+          "network_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "paid_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "include_ai": {
+            "type": "boolean",
+            "default": false
+          },
+          "load_async_ai_overview": {
+            "type": "boolean",
+            "default": false
+          },
+          "depth": {
+            "type": "integer",
+            "default": 20
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "dataforseo"
+            ],
+            "default": "dataforseo"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, brand_variants used for answer-body mention tracking, two-layer monitoring rows, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "generate_semantic_tz_handoff",
+      "command": "python -m geo_topic_agent.cli generate-tz",
+      "purpose": "Refresh an existing handoff JSON/report for the discovered semantic SEO TZ generator without running the full topic workflow.",
+      "risk_class": "local_read_write",
+      "side_effects": [
+        "writes TZ_HANDOFF_REPORT.md",
+        "writes data/handoff JSON"
+      ],
+      "permission_gate": "local refresh allowed only after run-topic has created the handoff; missing handoff returns blocked instead of expanding scope",
+      "timeout_seconds": 60,
+      "retry_policy": "fix missing topic run artifacts before retry",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "find_placements",
+      "command": "python -m geo_topic_agent.cli find-placements",
+      "purpose": "Generate product-fit external placement opportunity cards for one query cluster by combining cluster intent, product moment, QFO/fan-out queries, SERP URLs, AI citation/source URLs, visible source types, allowed platforms, and a deterministic priority score.",
+      "risk_class": "local_read_write",
+      "side_effects": [
+        "writes PLACEMENT_STRATEGY.md",
+        "writes <topic>_placement_opportunities.csv",
+        "writes <topic>_placement_opportunities_summary.json under data/quality-gates"
+      ],
+      "permission_gate": "draft-only; local artifact writes allowed; no outreach, ads, external publishing, sponsored listing purchase, account creation, or edits to third-party pages",
+      "timeout_seconds": 60,
+      "retry_policy": "rerun with better cluster queries, product description, target action, QFO/SERP/AI evidence, language/GEO, or allowed platforms; do not invent published URLs or claim placements were secured",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "description": "Cluster name or topic.",
+            "default": ""
+          },
+          "cluster_name": {
+            "type": "string",
+            "description": "Alias for --topic when the user frames the input as a query cluster.",
+            "default": ""
+          },
+          "queries": {
+            "type": "string",
+            "description": "Semicolon/comma/newline separated cluster queries.",
+            "default": ""
+          },
+          "queries_file": {
+            "type": "string",
+            "description": "TXT or CSV file with cluster queries.",
+            "default": ""
+          },
+          "product": {
+            "type": "string",
+            "description": "Product or service description.",
+            "default": ""
+          },
+          "target_action": {
+            "type": "string",
+            "description": "Target action: buy, register, request consultation, compare provider, etc.",
+            "default": ""
+          },
+          "geo": {
+            "type": "string",
+            "description": "Target GEO/region for placement fit checks.",
+            "default": ""
+          },
+          "language": {
+            "type": "string",
+            "description": "Language code for placement fit checks.",
+            "default": ""
+          },
+          "serp_urls": {
+            "type": "string",
+            "description": "SERP-visible URLs, separated by semicolon/comma/newline.",
+            "default": ""
+          },
+          "ai_urls": {
+            "type": "string",
+            "description": "AI citation/source URLs, separated by semicolon/comma/newline.",
+            "default": ""
+          },
+          "qfo_queries": {
+            "type": "string",
+            "description": "QFO/fan-out queries, separated by semicolon/comma/newline.",
+            "default": ""
+          },
+          "qfo_queries_file": {
+            "type": "string",
+            "description": "TXT or CSV file with QFO/fan-out queries.",
+            "default": ""
+          },
+          "allowed_platforms": {
+            "type": "string",
+            "description": "Allowed or preferred platforms/domains.",
+            "default": ""
+          },
+          "max_ideas": {
+            "type": "integer",
+            "default": 30
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "artifact_fields": [
+          "topic",
+          "product",
+          "strategy_type",
+          "platform_or_domain",
+          "content_format",
+          "placement_angle",
+          "why_user_would_need_product",
+          "expected_ai_signal",
+          "evidence",
+          "priority_score",
+          "product_fit_score",
+          "signal_strength_score",
+          "platform_value_score",
+          "feasibility_score",
+          "effort",
+          "risk_or_limitation"
+        ]
+      },
+      "result_size_limit": "stdout observation is bounded; full 10-30 card table is stored in CSV plus Markdown report and summary JSON",
+      "audit_policy": "record cluster/query counts, QFO/SERP/AI URL counts, strategy_type counts, score formula, quality-gate downgrades, source-signal boundary, and generated artifact refs",
+      "token_budget": "N/A for deterministic local CLI; model review may refine wording but cannot invent evidence or URLs",
+      "cost_budget": "local-only by default; live SERP/AI evidence collection is a separate approved provider workflow"
+    },
+    {
+      "id": "build_monitoring_plan",
+      "command": "python -m geo_topic_agent.cli monitor-plan",
+      "purpose": "Create prompts, cadence, KPI split, and tracking table templates with two independent layers: url_citation for cited user URL/domain and brand_mention for confirmed brand/product variants in the AI answer body.",
+      "risk_class": "local_read_write",
+      "side_effects": [
+        "writes MONITORING_PLAN.md",
+        "writes monitoring_prompts.csv"
+      ],
+      "permission_gate": "local draft only",
+      "timeout_seconds": 30,
+      "retry_policy": "fix missing topic or region inputs",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "goal": {
+            "type": "string",
+            "default": "both"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, brand_variants source/status, separate url_citation and brand_mention layers, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "provider_audit",
+      "command": "python -m geo_topic_agent.cli provider-audit",
+      "purpose": "Audit configured provider credentials and implemented adapters without making live network calls.",
+      "risk_class": "local_read_write",
+      "side_effects": [
+        "writes PROVIDER_AUDIT.md",
+        "writes provider_audit.json"
+      ],
+      "permission_gate": "allowed; detects credential presence only and masks secrets",
+      "timeout_seconds": 30,
+      "retry_policy": "fix .env path or provider config and rerun",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "provider": {
+            "type": "string",
+            "default": "all"
+          },
+          "env": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "collect_serp",
+      "command": "python -m geo_topic_agent.cli collect-serp",
+      "purpose": "Plan or collect approved DataForSEO Google organic and optional AI Overview evidence.",
+      "risk_class": "local_read_write; external_paid_or_metered_read_when_network_approved",
+      "side_effects": [
+        "writes SERP_COLLECTION.md",
+        "writes topic-bound collection_summary.json under data/raw/serp/<run_id>",
+        "writes raw XML/JSON under data/raw/serp/<run_id>",
+        "writes provider-specific and aggregate live SERP/AI CSV files with raw_ref links"
+      ],
+      "permission_gate": "Respect host permissions; paid calls require explicit provider, market, query scope and budget approval; no unauthorized external writes.",
+      "timeout_seconds": 600,
+      "retry_policy": "do not retry paid calls blindly; inspect raw response/errors first",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "dataforseo"
+            ],
+            "default": "dataforseo"
+          },
+          "engines": {
+            "type": "string",
+            "default": "google"
+          },
+          "region": {
+            "type": "string",
+            "default": ""
+          },
+          "language": {
+            "type": "string",
+            "default": ""
+          },
+          "cluster_queries": {
+            "type": "string",
+            "description": "Semicolon/comma/newline separated user semantic cluster queries for this topic.",
+            "default": ""
+          },
+          "cluster_queries_file": {
+            "type": "string",
+            "description": "TXT or CSV file with semantic cluster queries.",
+            "default": ""
+          },
+          "seed_queries": {
+            "type": "string",
+            "description": "Legacy alias for --cluster-queries; do not use as a separate query source.",
+            "default": ""
+          },
+          "depth": {
+            "type": "integer",
+            "default": 20
+          },
+          "max_queries": {
+            "type": "integer",
+            "description": "0 means all cluster queries; positive values intentionally cap the cluster.",
+            "default": 0
+          },
+          "include_ai": {
+            "type": "boolean",
+            "default": false
+          },
+          "load_async_ai_overview": {
+            "type": "boolean",
+            "default": false
+          },
+          "network_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "paid_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "dry_run": {
+            "type": "boolean",
+            "default": false
+          },
+          "timeout": {
+            "type": "integer",
+            "default": 60
+          },
+          "env": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "success, partial_success, blocked, invalid_args, or error. partial_success means at least one provider request returned usable rows while other planned requests failed and require review_errors."
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "Record confirmed scope, collection method, raw references, actual counts, errors, approvals and limitations.",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "Zero by default; paid calls require explicit approved budget and validated provider accounting."
+    },
+    {
+      "id": "enrich_urls",
+      "command": "python -m geo_topic_agent.cli enrich-urls",
+      "purpose": "Fetch approved cited/SERP URLs, save raw HTML, and create page-level enrichment signals for chunk and content planning.",
+      "risk_class": "local_read_write; external_public_read_when_network_approved",
+      "side_effects": [
+        "writes URL_ENRICHMENT.md",
+        "writes URL enrichment summary under data/quality-gates",
+        "writes raw HTML under data/raw/pages",
+        "writes url_enrichment.csv with raw_ref links"
+      ],
+      "permission_gate": "network fetch requires explicit approval and bounded max URL count",
+      "timeout_seconds": 300,
+      "retry_policy": "retry only failed URLs after checking approval, robots/WAF signals, and timeout",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "urls": {
+            "type": "string",
+            "default": ""
+          },
+          "network_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "max_urls": {
+            "type": "integer",
+            "default": 20
+          },
+          "timeout": {
+            "type": "integer",
+            "default": 12
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "zero unless an explicit approval ledger records provider/request/URL budget and scope"
+    },
+    {
+      "id": "completion_audit",
+      "command": "python -m geo_topic_agent.cli completion-audit",
+      "purpose": "Create a requirement-level audit separating local artifact completion, warnings, and missing live evidence.",
+      "risk_class": "local_read_write",
+      "side_effects": [
+        "writes COMPLETION_AUDIT.md",
+        "writes data/quality-gates/*_completion_audit.json"
+      ],
+      "permission_gate": "allowed; no network",
+      "timeout_seconds": 30,
+      "retry_policy": "fix missing artifacts or accept explicit limitations",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "final_evidence_readiness",
+      "command": "python -m geo_topic_agent.cli final-evidence-readiness",
+      "purpose": "Create approval packets and exact command/evidence checklists for remaining final evidence items without network, paid provider, or subagent execution.",
+      "risk_class": "local_read_write; approval_planning_only",
+      "side_effects": [
+        "writes FINAL_EVIDENCE_READINESS.md",
+        "writes data/quality-gates/*_final_evidence_readiness.json",
+        "includes final evidence template paths for decision records, provider summaries, URL enrichment summaries, and independent review summaries"
+      ],
+      "permission_gate": "allowed; no network, no paid provider calls, no subagents, and no secret printing",
+      "timeout_seconds": 30,
+      "retry_policy": "fix topic/config/env path, then use the generated approval packets before live execution",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "max_queries": {
+            "type": "integer",
+            "default": 2
+          },
+          "depth": {
+            "type": "integer",
+            "default": 20
+          },
+          "max_urls": {
+            "type": "integer",
+            "default": 10
+          },
+          "env": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "independent_audit_pack",
+      "command": "python -m geo_topic_agent.cli independent-audit-pack",
+      "purpose": "Prepare compact scenario and clean-auditor context packs for approved independent reviewers without spawning subagents or claiming independent evidence; the later reviewer output must be summarized in independent-review-summary.json.",
+      "risk_class": "local_read_write; independent_review_preparation_only",
+      "side_effects": [
+        "writes INDEPENDENT_AUDIT_PACK.md",
+        "writes data/quality-gates/*_independent_audit_pack.json",
+        "writes data/quality-gates/independent-audit-pack/prompts/*.md"
+      ],
+      "permission_gate": "allowed; does not spawn subagents, does not run network, and does not count as independent validation evidence",
+      "timeout_seconds": 30,
+      "retry_policy": "fix missing topic/project artifacts, then request explicit approval before running actual independent reviewers",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "final_evidence_audit",
+      "command": "python -m geo_topic_agent.cli final-evidence-audit",
+      "purpose": "Audit DataForSEO live evidence, URL enrichment, independent review and explicit descope decisions.",
+      "risk_class": "local_read_write",
+      "side_effects": [
+        "writes FINAL_EVIDENCE_AUDIT.md",
+        "writes data/quality-gates/*_final_evidence_audit.json",
+        "reads optional data/quality-gates/final_evidence_decisions.json",
+        "validates optional independent-review-summary.json",
+        "validates provider collection_summary topic/network/errors fields",
+        "validates live CSV and URL enrichment raw_ref linkage"
+      ],
+      "permission_gate": "allowed; no network or paid calls; reads only local evidence artifacts and contract files",
+      "timeout_seconds": 30,
+      "retry_policy": "close missing evidence through approved live runs, approved independent audits, or explicit user descope decisions, then rerun",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "zero unless an explicit approval ledger records provider/request/URL budget and scope"
+    },
+    {
+      "id": "record_descope",
+      "command": "python -m geo_topic_agent.cli record-descope",
+      "purpose": "Record an explicitly approved final-evidence descope decision in the local decision ledger.",
+      "risk_class": "local_read_write; claim_boundary_sensitive",
+      "side_effects": [
+        "writes or updates data/quality-gates/final_evidence_decisions.json"
+      ],
+      "permission_gate": "requires explicit user/reviewer approval metadata: evidence id, approved_by, reason, date, and optional scope; never records live evidence",
+      "timeout_seconds": 30,
+      "retry_policy": "fix invalid evidence id or missing approval metadata, then rerun final-evidence-audit",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "evidence_id": {
+            "type": "string"
+          },
+          "approved_by": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "default": ""
+          },
+          "scope": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "evidence_id",
+          "approved_by",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "invoke_tz_generator",
+      "command": "python -m geo_topic_agent.cli invoke-tz-generator",
+      "purpose": "Invoke an approved semantic SEO TZ generator command template with the GEO/AEO handoff JSON and collect generated output artifacts.",
+      "risk_class": "local_subprocess_write; command_template_must_be_user_or_project_approved",
+      "side_effects": [
+        "executes explicit local command after --invoke-approved",
+        "writes TZ_GENERATOR_INVOCATION.md",
+        "writes generated TZ output under data/generated-tz"
+      ],
+      "permission_gate": "blocked unless --invoke-approved, a bounded command template, and --generator-contract-ref are provided; no shell is used by default",
+      "timeout_seconds": 300,
+      "retry_policy": "fix generator command, handoff compatibility, or stderr before retry",
+      "output": "structured JSON observation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "generator_command": {
+            "type": "string",
+            "default": ""
+          },
+          "invoke_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "generator_contract_ref": {
+            "type": "string",
+            "default": ""
+          },
+          "timeout": {
+            "type": "integer",
+            "default": 300
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_valid_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "result_size_limit": "stdout/stderr and observations are bounded; reports store durable details under geo_agent with compact CSV/JSON/Markdown artifacts",
+      "audit_policy": "record command, scope, approval/skip state, generated artifact refs, and next valid actions in reports or quality-gate JSON",
+      "token_budget": "N/A for deterministic local CLI; model/subagent review budgets are governed by independent-audit-pack and user approval",
+      "cost_budget": "local-only by default; external costs require explicit approval and ledger evidence"
+    },
+    {
+      "id": "qfo_query_analysis",
+      "command": "python -m geo_topic_agent.cli qfo-analyze",
+      "purpose": "Analyze confirmed seed queries and imported AI-cited title evidence; preserve exact-title inventory, logical clustering and hub/child planning.",
+      "risk_class": "local_read_write",
+      "side_effects": [
+        "Writes documented project artifacts under geo_agent/; preserve raw evidence and report limitations."
+      ],
+      "permission_gate": "Confirmed queries and usable imported AI evidence required; no live provider calls in this command.",
+      "timeout_seconds": 600,
+      "retry_policy": "retry only with corrected query batch, credentials, region/language/engine scope, timeout, or queries likely to produce AI answer blocks; do not invent AI rows",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "queries": {
+            "type": "string",
+            "default": ""
+          },
+          "queries_file": {
+            "type": "string",
+            "default": ""
+          },
+          "engines": {
+            "type": "string",
+            "default": "google"
+          },
+          "region": {
+            "type": "string",
+            "default": ""
+          },
+          "language": {
+            "type": "string",
+            "default": ""
+          },
+          "depth": {
+            "type": "integer",
+            "default": 10
+          },
+          "network_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "paid_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "timeout": {
+            "type": "integer",
+            "default": 60
+          },
+          "env": {
+            "type": "string",
+            "default": ""
+          },
+          "serp_csv": {
+            "type": "string",
+            "default": ""
+          },
+          "ai_csv": {
+            "type": "string",
+            "default": ""
+          },
+          "chatgpt_qfo_file": {
+            "type": "string",
+            "default": ""
+          },
+          "selected_themes": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "next_valid_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        }
+      },
+      "result_size_limit": "stdout observation is bounded; full title inventory and title semantics live in compact CSV/JSON/Markdown artifacts and raw XML files referenced by summary JSON",
+      "audit_policy": "Record confirmed scope, collection method, raw references, actual counts, errors, approvals and limitations.",
+      "token_budget": "N/A for deterministic collection; agent/subagent logical clustering reads the compact title inventory after artifact generation",
+      "cost_budget": "Zero; local import analysis only."
+    },
+    {
+      "id": "page_tz_generator",
+      "command": "python -m geo_topic_agent.cli generate-page-tz",
+      "purpose": "Generate a clean standalone copywriter-facing page-level TZ from a user topic using local QFO title-semantics artifacts, previously parsed AI-cited competitors, deterministic competitor content extraction, parse-quality checks, balanced n-gram analysis with larger bigram coverage and median competitor density targets, and required AI-citeable chunks. Uses the full QFO title inventory plus saved/supplied semantic cluster queries; blocks instead of inventing queries from a bare topic.",
+      "risk_class": "local_read_write; external_public_read_when_network_approved",
+      "side_effects": [
+        "writes PAGE_TZ.md",
+        "writes PAGE_TZ_GENERATION.md",
+        "writes page TZ JSON and CSV artifacts",
+        "writes raw competitor content snapshots when local or approved HTTP content is collected"
+      ],
+      "permission_gate": "local generation and local snapshots allowed; competitor HTTP fetches require --network-approved; external publishing and CMS edits denied",
+      "timeout_seconds": 300,
+      "retry_policy": "rerun with better local snapshots, corrected competitor URLs, network approval, or a smaller competitor set; do not invent competitor content",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string"
+          },
+          "competitor_urls": {
+            "type": "string",
+            "default": ""
+          },
+          "competitor_content_dir": {
+            "type": "string",
+            "default": ""
+          },
+          "qfo_queries_file": {
+            "type": "string",
+            "default": ""
+          },
+          "cluster_queries": {
+            "type": "string",
+            "description": "Semicolon/comma/newline separated user semantic cluster queries for this topic.",
+            "default": ""
+          },
+          "cluster_queries_file": {
+            "type": "string",
+            "description": "TXT or CSV file with semantic cluster queries.",
+            "default": ""
+          },
+          "max_competitors": {
+            "type": "integer",
+            "default": 5
+          },
+          "network_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "timeout": {
+            "type": "integer",
+            "default": 15
+          },
+          "language": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "items",
+          "evidence_refs",
+          "next_valid_actions"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "next_valid_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        }
+      },
+      "result_size_limit": "stdout observation is bounded; clean copywriter TZ, n-grams with density fields, quality rows, chunk specs, and raw refs are stored as artifacts under geo_agent",
+      "audit_policy": "record competitor selection source, parse quality per competitor, n-gram distribution by n, median density fields, chunk count, clean copywriter-output boundary, weak/blocked parses, artifact refs, and next valid actions",
+      "token_budget": "N/A for deterministic local CLI; model review is limited to inspecting generated artifacts and improving wording",
+      "cost_budget": "zero unless network-approved competitor HTTP fetches are run; no paid provider calls are made by this tool"
+    },
+    {
+      "id": "citation_visibility_tracker",
+      "command": "python -m geo_topic_agent.cli citation-visibility",
+      "purpose": "Measure organic SERP positions and two-layer AI visibility for query x search engine x region rows: user URL/domain citation and answer-body brand/product mention using confirmed brand_variants. Uses explicit engine/region/language scope for live provider runs, then writes latest report, URL-level citation dashboard, and append-only history. If explicit queries are omitted, it uses saved semantic_cluster_queries; it never uses the bare topic as the measurement query list.",
+      "risk_class": "local_read_write; external_paid_public_read_when_collect_live_is_approved",
+      "side_effects": [
+        "writes CITATION_VISIBILITY.md",
+        "writes per-run visibility snapshots",
+        "appends citation visibility row history",
+        "writes CITATION_URL_DASHBOARD.md",
+        "writes citation_url_dashboard.csv URL-level cited-source inventory",
+        "appends citation URL dashboard row history",
+        "may call approved SERP provider when collect-live/network/paid approvals are present"
+      ],
+      "permission_gate": "imported/local analysis allowed; live provider collection requires --collect-live, --network-approved, --paid-approved, explicit queries/engines/regions/requested top URL count (`--depth`, not pagination pages) scope, and credentials; external publishing denied",
+      "timeout_seconds": 300,
+      "retry_policy": "no automatic paid retries; rerun only after reviewing provider errors or imported data",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "default": "."
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "domain": {
+            "type": "string",
+            "default": ""
+          },
+          "brand": {
+            "type": "string",
+            "default": ""
+          },
+          "brand_variants": {
+            "type": "string",
+            "description": "Semicolon/comma/newline separated confirmed brand spellings, aliases, transliterations, domain spellings, and product aliases used for AI answer body mention tracking.",
+            "default": ""
+          },
+          "products": {
+            "type": "string",
+            "default": ""
+          },
+          "queries": {
+            "type": "string",
+            "default": ""
+          },
+          "queries_file": {
+            "type": "string",
+            "default": ""
+          },
+          "serp_csv": {
+            "type": "string",
+            "default": ""
+          },
+          "ai_csv": {
+            "type": "string",
+            "default": ""
+          },
+          "engines": {
+            "type": "string",
+            "default": "google"
+          },
+          "regions": {
+            "type": "string",
+            "default": ""
+          },
+          "language": {
+            "type": "string",
+            "default": ""
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "dataforseo"
+            ],
+            "default": "dataforseo"
+          },
+          "depth": {
+            "type": "integer",
+            "default": 20
+          },
+          "collect_live": {
+            "type": "boolean",
+            "default": false
+          },
+          "network_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "paid_approved": {
+            "type": "boolean",
+            "default": false
+          },
+          "env": {
+            "type": "string",
+            "default": ""
+          },
+          "run_label": {
+            "type": "string",
+            "default": ""
+          },
+          "timeout": {
+            "type": "integer",
+            "default": 60
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "status": "success|skipped|blocked",
+        "items": "run_id, counts, engines, regions",
+        "evidence_refs": "latest report, URL dashboard report, run report, visibility rows, citation_url_dashboard rows, history files"
+      },
+      "result_size_limit": "bounded observation; full rows in CSV/JSON artifacts",
+      "audit_policy": "Preserve run folder and append-only history for every measurement; latest report can update but history must not be overwritten. Record brand_variants, brand_variants_status, separate url_citation/brand_mention outcomes, and a URL-level citation dashboard with every parsed cited URL/source URL for debugging lost AI citations.",
+      "token_budget": 4000,
+      "cost_budget": "local-only unless approved live provider collection is requested"
+    },
+    {
+      "id": "run_research_autonomous",
+      "command": "python -m geo_topic_agent.cli run-research",
+      "purpose": "Persistently coordinate bounded context collection, host-assisted analytical query expansion, site and page accessibility, topic analysis, page brief, monitoring, analytics imports and final audits.",
+      "permission_gate": "ordinary public read-only research and local analysis are within the authorized objective; paid provider calls, external writes, sensitive data and scope expansion remain gated",
+      "task_states": [
+        "PENDING",
+        "RUNNING",
+        "RETRY_PENDING",
+        "WAITING_HOST",
+        "COMPLETED",
+        "BLOCKED_EXTERNAL",
+        "FAILED",
+        "NOT_APPLICABLE"
+      ],
+      "host_protocol": "next-task emits structured request; ingest-task-result validates and resumes the run"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "purpose": "Template only. Actual approved enrich-urls writes this automatically as <topic_slug>_url_enrichment_summary.json. Template values are not research evidence.",
+  "topic": "",
+  "topic_slug": "",
+  "network_approved": false,
+  "selected_urls": [],
+  "max_urls": 10,
+  "timeout": 12,
+  "enriched_rows": null,
+  "errors": [],
+  "raw_dir": "",
+  "generated_at": null
+}

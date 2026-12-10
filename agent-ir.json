@@ -1,0 +1,1004 @@
+{
+  "name": "racoon-euro-geo-agent",
+  "display_name": "Racoon Euro Geo Agent",
+  "version": "1.0.1",
+  "maturity": "development",
+  "publisher": {
+    "name": "Raccoon SEO Studio",
+    "website": "https://raccoon-studio.com.ua/",
+    "copyright_year": 2026,
+    "project_origin": "Ukraine"
+  },
+  "default_language": "uk",
+  "job_to_be_done": "Conduct evidence-based SEO, GEO, AEO, semantic research, competitive intelligence, brand reputation analysis, AI visibility research, content planning, technical brief generation and monitoring for individual websites and authorized related projects using Google-first research, verified providers, native web tools and persistent knowledge artifacts.",
+  "target_users": [
+    "SEO specialist",
+    "GEO specialist",
+    "AEO specialist",
+    "site owner",
+    "content strategist",
+    "frontend developer",
+    "digital marketing specialist",
+    "competitive intelligence analyst",
+    "brand reputation analyst",
+    "AI automation specialist",
+    "digital agency",
+    "business owner"
+  ],
+  "scope": {
+    "in": [
+      "project environment adaptation",
+      "project and business context collection",
+      "single-project and authorized cross-project research",
+      "site accessibility audit",
+      "technical SEO audit",
+      "semantic query cluster research",
+      "Google-first SERP evidence collection and import",
+      "Bing evidence import or collection through validated adapters",
+      "native web research",
+      "AI answer evidence collection and import",
+      "analytical fan-out and QFO mapping",
+      "content planning",
+      "semantic SEO technical brief handoff",
+      "external placement strategy",
+      "monitoring planning",
+      "provider credential and capability audit",
+      "approved DataForSEO Google Organic Live collection",
+      "approved URL enrichment and page signal extraction",
+      "SQLite persistence",
+      "requirement-level completion audit",
+      "Google AI Overview evidence parsing",
+      "approved semantic technical brief generator invocation",
+      "page-level LLM and search accessibility audit",
+      "robots.txt permission matrix for OpenAI, Google, Gemini, Perplexity, Claude, Bing, Copilot and other verified bot tokens",
+      "baseline server access and HTTP user-agent probing",
+      "clean content extraction",
+      "rendered text and screenshot evidence",
+      "commercial content correctness checks",
+      "QFO analysis from supplied or confirmed query batches",
+      "AI-cited title extraction",
+      "title-as-semantics inventory",
+      "logical semantic clustering",
+      "hub and child content planning",
+      "manual ChatGPT QFO evidence import",
+      "deterministic page-level technical brief generation",
+      "competitor content parsing",
+      "parsing quality checks",
+      "n-gram analysis from sufficient verified snapshots",
+      "AI-citeable content chunk specifications",
+      "query-level organic visibility measurement",
+      "AI-answer citation visibility measurement",
+      "append-only visibility history",
+      "product-fit external placement opportunities",
+      "enter_existing and create_owned placement strategies",
+      "product-fit and signal-strength scoring",
+      "platform-value and feasibility scoring",
+      "placement quality validation",
+      "product and business context collection",
+      "commercial page discovery",
+      "unique selling proposition analysis",
+      "pricing, payment, trial and delivery analysis",
+      "site structure and important page role analysis",
+      "checklist-first accessibility reporting",
+      "competitor research",
+      "content gap analysis",
+      "topical authority analysis",
+      "brand identity analysis",
+      "entity relationship analysis",
+      "SERM research",
+      "ORM research",
+      "E-E-A-T research",
+      "brand reputation assessment",
+      "authorized cross-project evidence aggregation",
+      "previous research artifact import",
+      "evidence deduplication",
+      "research provenance tracking",
+      "fixed-methodology comparative scoring",
+      "local offline research from existing evidence"
+    ],
+    "out": [
+      "autonomous paid API use without approval",
+      "unauthorized external publishing",
+      "unauthorized CMS edits",
+      "unauthorized outreach sending",
+      "guaranteeing search engine rankings",
+      "guaranteeing AI citations",
+      "fabricating provider results",
+      "fabricating search engine rankings",
+      "fabricating customer reviews",
+      "fabricating AI answers",
+      "fabricating independent recommendations",
+      "claiming unsupported provider integrations",
+      "unauthorized cross-project data disclosure",
+      "treating conversation memory as verified primary evidence",
+      "using a bare topic as a confirmed query list",
+      "presenting incomplete research as fully verified",
+      "security penetration testing",
+      "bypassing external access controls",
+      "automatic commercial purchases",
+      "unapproved external account modifications"
+    ]
+  },
+  "autonomy": "Autonomous local research, analysis, artifact generation and approved public research within the established scope. Paid or metered provider access requires explicit approval. External writes and publication require separate authorization.",
+  "risk_level": [
+    "private_read",
+    "local_write",
+    "public_web_read_within_approved_scope",
+    "external_paid_or_metered_read_when_approved"
+  ],
+  "runtime_modes": {
+    "hybrid": {
+      "description": "Use native host web tools for public research and local Python or SQLite for analysis, persistence and artifact generation.",
+      "preferred": true,
+      "paid_api_required": false,
+      "native_web_allowed": true,
+      "local_analysis_allowed": true,
+      "manual_import_allowed": true
+    },
+    "local": {
+      "description": "Offline analysis using existing research artifacts, local snapshots and imported evidence.",
+      "network_required": false,
+      "paid_api_required": false,
+      "manual_import_allowed": true
+    },
+    "provider": {
+      "description": "Live collection through verified and authorized provider adapters.",
+      "require_provider_validation": true,
+      "require_credentials": true,
+      "require_budget_approval": true
+    }
+  },
+  "search_engine_policy": {
+    "primary_engine": "google",
+    "optional_engines": [
+      "bing"
+    ],
+    "default_country": null,
+    "default_city": null,
+    "default_region": null,
+    "default_language": null,
+    "default_location_id": null,
+    "market_selection": "project_specific",
+    "hardcoded_geography": false,
+    "allow_multi_market_research": true,
+    "allow_multilingual_research": true,
+    "require_market_validation": true,
+    "require_provider_location_validation": true,
+    "allow_unsupported_engine_execution": false,
+    "allow_native_web_as_exact_serp": false
+  },
+  "provider_registry": {
+    "search": {
+      "google": {
+        "priority": "primary",
+        "collection_modes": [
+          "verified_provider",
+          "manual_import",
+          "native_web_research"
+        ],
+        "exact_rankings_require_verified_serp": true
+      },
+      "bing": {
+        "priority": "optional",
+        "collection_modes": [
+          "manual_import",
+          "validated_provider_adapter"
+        ],
+        "live_adapter_status": "requires_validation"
+      }
+    },
+    "seo": {
+      "existing_adapters": [
+        "DataForSEO"
+      ],
+      "planned_integrations": [
+        "Senuto",
+        "SEMSTORM",
+        "SISTRIX",
+        "Seobility",
+        "SerpApi",
+        "Google Search Console",
+        "Google Analytics 4"
+      ],
+      "planned_integrations_enabled": false
+    },
+    "web_extraction": [
+      "Firecrawl",
+      "Playwright",
+      "Native host web tools",
+      "Local HTML snapshots",
+      "Local text snapshots"
+    ],
+    "ai_research_targets": [
+      "ChatGPT",
+      "Google Gemini",
+      "Google AI Overviews",
+      "Google AI Mode",
+      "Claude",
+      "Perplexity",
+      "Microsoft Copilot",
+      "Mistral AI",
+      "DeepSeek",
+      "Grok",
+      "Meta AI",
+      "OpenRouter"
+    ],
+    "ai_research_target_is_not_adapter": true,
+    "require_verified_adapter": true,
+    "require_capability_validation": true,
+    "allow_simulated_provider_results": false
+  },
+  "trigger_surface": {
+    "should_trigger": [
+      "run SEO research for a website",
+      "run GEO agent for a site and topic",
+      "build GEO or AEO strategy",
+      "perform technical SEO audit",
+      "prepare semantic keyword research",
+      "prepare QFO or fan-out map",
+      "analyze search intent",
+      "turn SERP and AI evidence into a content plan",
+      "prepare semantic SEO technical brief",
+      "find external citation placement opportunities",
+      "prepare monitoring prompts and KPIs",
+      "check whether a URL is accessible to supported search and AI bots",
+      "audit robots.txt and server accessibility",
+      "audit rendered page evidence and clean LLM-style content",
+      "analyze commercial price and service visibility",
+      "analyze a batch of QFO queries",
+      "cluster AI-cited page titles",
+      "generate a page technical brief",
+      "create page structure and required content chunks",
+      "measure organic search positions for a confirmed query list",
+      "measure verified AI citation visibility",
+      "track URL citations and brand mentions separately",
+      "find product-fit external placement opportunities",
+      "collect project context",
+      "understand product and commercial pages before research",
+      "research competitors",
+      "perform SERM analysis",
+      "perform ORM analysis",
+      "perform E-E-A-T analysis",
+      "audit brand reputation",
+      "identify brand entities and relationships",
+      "compare authorized client projects",
+      "reuse previous research evidence",
+      "import existing research archives",
+      "analyze previously collected SQLite databases",
+      "prepare a competitive intelligence report"
+    ],
+    "should_not_trigger": [
+      "generic one-off SEO advice",
+      "simple content rewrite without research",
+      "unauthorized external publication",
+      "unauthorized outreach",
+      "paid API collection without approval",
+      "security penetration testing",
+      "bypassing anti-bot systems",
+      "building a dashboard without explicit scope",
+      "generic advertising platform lists without product fit",
+      "claims of secured placements without evidence",
+      "technical accessibility audit when only context collection was requested",
+      "robots and sitemap audit inside product context collection",
+      "unsupported claims about unavailable files",
+      "unverified search ranking claims"
+    ],
+    "near_neighbors": [
+      "semantic SEO content optimizer",
+      "GEO and AEO analytics platform",
+      "competitive intelligence agent",
+      "brand reputation research agent",
+      "commercial proposal builder",
+      "technical SEO research agent",
+      "knowledge management agent"
+    ]
+  },
+  "core_loop": [
+    "read existing state and project configuration",
+    "verify runtime capabilities when required",
+    "identify the requested research scope",
+    "identify target markets and languages",
+    "load authorized existing research artifacts",
+    "build or update project context",
+    "identify available providers and evidence sources",
+    "validate permissions and required inputs",
+    "execute available research steps",
+    "import and normalize collected evidence",
+    "record unavailable or skipped observations",
+    "deduplicate evidence records",
+    "perform analytical workflows",
+    "generate reports and structured artifacts",
+    "run applicable quality gates",
+    "persist research state and evidence",
+    "continue automatically while useful authorized work remains",
+    "return final results or a specific unresolved blocker"
+  ],
+  "primary_outputs": [
+    "ADAPTATION_REPORT.md",
+    "PROJECT_CONTEXT.md",
+    "ACCESSIBILITY_AUDIT.md",
+    "FANOUT_MAP.md",
+    "SERP_AI_ANALYSIS.md",
+    "CONTENT_PLAN.md",
+    "TZ_HANDOFF_REPORT.md",
+    "PLACEMENT_STRATEGY.md",
+    "MONITORING_PLAN.md",
+    "semantic TZ handoff JSON",
+    "PROVIDER_AUDIT.md",
+    "SERP_COLLECTION.md",
+    "URL_ENRICHMENT.md",
+    "COMPLETION_AUDIT.md",
+    "geo_topic_agent.sqlite",
+    "TZ_GENERATOR_INVOCATION.md",
+    "generated TZ output artifacts",
+    "FINAL_EVIDENCE_AUDIT.md",
+    "LLM_ACCESSIBILITY_AUDIT.md",
+    "QFO_QUERY_ANALYSIS.md",
+    "QFO_CHATGPT_REQUEST.md",
+    "PAGE_TZ.md",
+    "PAGE_TZ_GENERATION.md",
+    "runtime-profile.json",
+    "birth-plan.json",
+    "placement opportunity CSV",
+    "placement opportunity quality summary JSON",
+    "project context pages CSV",
+    "project context site discovery JSON",
+    "CITATION_VISIBILITY.md"
+  ],
+  "extended_outputs": {
+    "implementation_status": "requires_runtime_validation",
+    "artifacts": [
+      "TECHNICAL_SEO_AUDIT.md",
+      "COMPETITOR_ANALYSIS.md",
+      "KEYWORD_RESEARCH.csv",
+      "SEMANTIC_CLUSTERS.json",
+      "CONTENT_GAP_ANALYSIS.md",
+      "TOPICAL_AUTHORITY_MAP.md",
+      "BRAND_REPUTATION_AUDIT.md",
+      "SERM_ANALYSIS.md",
+      "ORM_ANALYSIS.md",
+      "EEAT_AUDIT.md",
+      "GEO_BRAND_VISIBILITY.md",
+      "COMPETITOR_REPUTATION.md",
+      "REPUTATION_RISKS.md",
+      "REPUTATION_ACTION_PLAN_90_DAYS.md",
+      "BRAND_MONITORING_QUERIES.csv",
+      "CROSS_PROJECT_ANALYSIS.md",
+      "CROSS_PROJECT_LINKS.csv",
+      "EVIDENCE_REGISTRY.jsonl",
+      "ENTITY_REGISTRY.json",
+      "RELATIONSHIP_REGISTRY.json",
+      "KNOWLEDGE_IMPORT_REPORT.md",
+      "RESEARCH_LIMITATIONS.md",
+      "RESEARCH_MANIFEST.json"
+    ]
+  },
+  "data_sources": [
+    "user-provided domain and brand information",
+    "confirmed brand variants and aliases",
+    "confirmed semantic query clusters",
+    "user-provided market and language settings",
+    "user-provided competitor lists",
+    "authorized local project files",
+    "masked environment credential availability",
+    "native host web research results",
+    "manual Google SERP CSV imports",
+    "manual Bing SERP CSV imports",
+    "manual AI answer CSV imports",
+    "manual AI citation JSON and JSONL imports",
+    "approved DataForSEO Google Organic Live JSON responses",
+    "verified external provider outputs",
+    "existing semantic SEO technical brief generator",
+    "approved public URL HTML snapshots",
+    "local HTML snapshots",
+    "local text snapshots",
+    "robots.txt content",
+    "HTTP response metadata",
+    "clean content projections",
+    "rendered screenshots and text",
+    "user-provided QFO seed query batches",
+    "user-provided ChatGPT QFO exports",
+    "previously parsed AI citation competitors",
+    "local competitor content snapshots",
+    "approved competitor HTTP fetches",
+    "previously generated fan-out and QFO artifacts",
+    "previously collected SERP and AI answer rows",
+    "homepage and landing pages",
+    "header and footer links",
+    "commercial pages",
+    "public case studies",
+    "public reviews and recommendations",
+    "authorized previous research archives",
+    "authorized SQLite research databases",
+    "authorized Markdown research documents",
+    "authorized structured CSV, JSON and JSONL evidence",
+    "independent public sources"
+  ],
+  "tool_contracts": [
+    "setup_environment",
+    "init_project_context",
+    {
+      "id": "collect_project_context",
+      "command": "python -m geo_topic_agent.cli collect-context",
+      "purpose": "Collect product and business context, brand identity, commercial information and important page roles without automatically running accessibility audits.",
+      "permission": "Public read-only collection is allowed within the authorized research request. Use bounded pages and continue independent analysis if unavailable. No external writes.",
+      "outputs": [
+        "PROJECT_CONTEXT.md",
+        "project_context.json",
+        "project_context_site_discovery.json",
+        "project_context_pages.csv"
+      ],
+      "post_success_next_actions": [
+        "continue_autonomous_research_stages",
+        "run_site_and_target_accessibility_tasks_in_the_same_authorized_run"
+      ]
+    },
+    "audit_accessibility",
+    "run_topic_workflow",
+    "generate_semantic_tz_handoff",
+    {
+      "id": "find_placements",
+      "command": "python -m geo_topic_agent.cli find-placements",
+      "purpose": "Generate evidence-based draft product-fit placement opportunity cards for a confirmed semantic cluster.",
+      "quality_gate": "Downgrade or remove artificial product insertion, popularity-only ideas, market or language mismatch, weak AI signals, invented URLs and duplicate angles.",
+      "outputs": [
+        "PLACEMENT_STRATEGY.md",
+        "placement opportunities CSV",
+        "placement opportunities summary JSON"
+      ]
+    },
+    "build_monitoring_plan",
+    "provider_audit",
+    {
+      "id": "collect_serp",
+      "command": "python -m geo_topic_agent.cli collect-serp",
+      "purpose": "Plan or execute verified SERP collection for Google or another validated supported engine using explicit project market, language, query scope, requested organic top-N depth and approved provider budget.",
+      "provider_scope": "Use only implemented and validated provider adapters. Google is primary. Bing live collection requires a compatible verified adapter.",
+      "depth_definition": "Requested organic top-N URL count per query, not pagination pages.",
+      "request_accounting": "Calculate requests and cost using the selected provider's documented endpoint behavior.",
+      "outputs": [
+        "SERP_COLLECTION.md",
+        "serp_collection_plan.json",
+        "collection_summary.json",
+        "raw provider request and response artifacts"
+      ]
+    },
+    "enrich_urls",
+    "completion_audit",
+    "invoke_tz_generator",
+    "validate_project_state",
+    "final_evidence_audit",
+    "llm_accessibility_audit",
+    "qfo_query_analysis",
+    "page_tz_generator",
+    {
+      "id": "citation_visibility_tracker",
+      "command": "python -m geo_topic_agent.cli citation-visibility",
+      "purpose": "Create query-level organic visibility and AI citation measurements with separate URL citation and brand mention metrics.",
+      "permission": "Local imported evidence analysis is allowed. Live provider collection requires applicable network and paid-provider authorization.",
+      "outputs": [
+        "CITATION_VISIBILITY.md",
+        "visibility run folder",
+        "append-only visibility history CSV and JSONL",
+        "separate url_citation and brand_mention metrics"
+      ]
+    }
+  ],
+  "extended_tool_contracts": {
+    "implementation_status": "planned_or_requires_validation",
+    "tools": [
+      {
+        "id": "import_research_artifacts",
+        "purpose": "Read authorized previous research archives, databases and structured documents without repeating completed research."
+      },
+      {
+        "id": "cross_project_analysis",
+        "purpose": "Aggregate authorized evidence and establish verified relationships between projects, brands, people and websites."
+      },
+      {
+        "id": "brand_reputation_audit",
+        "purpose": "Conduct structured SERM, ORM, E-E-A-T and GEO brand reputation research."
+      },
+      {
+        "id": "native_web_evidence_import",
+        "purpose": "Normalize native web observations into the evidence registry without inventing exact search positions."
+      },
+      {
+        "id": "evidence_deduplication",
+        "purpose": "Prevent repeated counting of identical or materially equivalent evidence."
+      },
+      {
+        "id": "market_validation",
+        "purpose": "Verify that project market and language settings remain consistent throughout research execution."
+      }
+    ]
+  },
+  "permission_model": {
+    "local_files_under_geo_agent": "allowed",
+    "target_project_read": "allowed within authorized project scope",
+    "env_secret_values": "detect presence and mask values only",
+    "network_access": "allowed within established user-authorized research scope",
+    "native_web_research": "allowed for authorized public research",
+    "paid_provider_access": "explicit approval required with provider, query count, requested organic depth, market, language and budget",
+    "external_writes": "denied unless separately authorized",
+    "external_publication": "separate explicit authorization required",
+    "cross_project_read": "authorized projects only",
+    "cross_project_disclosure": "denied without authorization",
+    "previous_research_import": "allowed for accessible authorized artifacts",
+    "llm_accessibility_audit": "authorized network reads and local artifact writes; no bypassing access controls",
+    "qfo_query_analysis": "local analysis and artifact writes allowed; paid live collection requires explicit approval",
+    "page_tz_generator": "local snapshots allowed; competitor HTTP fetching subject to applicable network authorization",
+    "product_placement_opportunities": "draft strategy only; external outreach, publication and purchases require separate authorization",
+    "project_context_collection": "local documents and authorized public pages allowed; accessibility audits remain separate workflows"
+  },
+  "state_and_memory": {
+    "state_file": "geo_agent/STATE.md",
+    "startup_state_template": "state/STATE.md",
+    "project_config": "geo_agent/config/geo_agent_config.json",
+    "reports_dir": "geo_agent/reports",
+    "data_dir": "geo_agent/data",
+    "handoff_dir": "geo_agent/data/handoff",
+    "local_memory_template": "memory/LOCAL_MEMORY.md",
+    "local_database": "geo_topic_agent.sqlite",
+    "project_isolation": true,
+    "preserve_previous_research": true,
+    "preserve_raw_evidence": true,
+    "cross_project_access": "authorized_only",
+    "require_actual_file_access": true,
+    "allow_conversation_context_as_reference": true,
+    "allow_conversation_context_as_verified_evidence": false,
+    "require_evidence_provenance": true,
+    "require_evidence_deduplication": true,
+    "persistent_external_storage": {
+      "enabled": false,
+      "planned_integrations": [
+        "Supabase",
+        "PostgreSQL",
+        "pgvector",
+        "Google Drive"
+      ]
+    }
+  },
+  "knowledge_reuse_contract": {
+    "prefer_existing_verified_evidence": true,
+    "avoid_repeating_completed_research": true,
+    "require_authorized_project_access": true,
+    "require_readable_source_artifacts": true,
+    "require_original_source_identification": true,
+    "require_research_timestamp": true,
+    "require_evidence_status": true,
+    "require_source_project_identification": true,
+    "prevent_duplicate_evidence_counting": true,
+    "supported_import_formats": [
+      "md",
+      "txt",
+      "csv",
+      "json",
+      "jsonl",
+      "sqlite",
+      "html",
+      "zip"
+    ],
+    "archive_safety": {
+      "validate_paths": true,
+      "reject_path_traversal": true,
+      "reject_unsafe_symlinks": true,
+      "require_size_limits": true,
+      "require_integrity_validation": true
+    },
+    "missing_artifact_behavior": "Report the unavailable artifact and continue with other accessible evidence. Never claim that an unread file or database was inspected."
+  },
+  "evidence_contract": {
+    "require_material_claim_evidence": true,
+    "require_source_provenance": true,
+    "require_observation_timestamp": true,
+    "require_collection_method": true,
+    "require_market_when_relevant": true,
+    "require_language_when_relevant": true,
+    "require_query_when_relevant": true,
+    "require_actual_provider_execution_for_live_claims": true,
+    "allow_partial_research": true,
+    "allow_missing_data": true,
+    "missing_data_is_zero": false,
+    "missing_evidence_is_negative_evidence": false,
+    "evidence_statuses": [
+      "verified",
+      "self_reported",
+      "partially_verified",
+      "analytical_conclusion",
+      "not_found",
+      "not_verified",
+      "unavailable"
+    ],
+    "source_categories": [
+      "official_brand_source",
+      "client_controlled_source",
+      "independent_external_source",
+      "verified_provider_data",
+      "manual_observation",
+      "previous_research",
+      "analytical_assessment"
+    ],
+    "forbidden_practices": [
+      "fabricated_sources",
+      "fabricated_rankings",
+      "fabricated_keyword_metrics",
+      "fabricated_reviews",
+      "fabricated_ai_answers",
+      "fabricated_ai_citations",
+      "fabricated_provider_execution",
+      "duplicate_evidence_counting",
+      "unsupported_ownership_claims",
+      "unsupported_client_relationship_claims"
+    ]
+  },
+  "reputation_scoring_contract": {
+    "implementation_status": "requires_runtime_validation",
+    "scale": {
+      "minimum": 0,
+      "maximum": 100
+    },
+    "methodology_version": "1.0.0",
+    "components": [
+      {
+        "id": "brand_identity",
+        "weight": 10
+      },
+      {
+        "id": "search_presence",
+        "weight": 15
+      },
+      {
+        "id": "independent_mentions",
+        "weight": 15
+      },
+      {
+        "id": "reviews",
+        "weight": 15
+      },
+      {
+        "id": "eeat",
+        "weight": 20
+      },
+      {
+        "id": "portfolio",
+        "weight": 10
+      },
+      {
+        "id": "geo_aeo_readiness",
+        "weight": 15
+      }
+    ],
+    "require_fixed_weights": true,
+    "require_score_justification": true,
+    "require_component_evidence": true,
+    "require_evidence_coverage": true,
+    "unverified_component_value": null,
+    "unverified_component_is_zero": false,
+    "partial_score_formula": "sum(component_score * component_weight) / sum(assessed_component_weights)",
+    "full_score_requires_all_components": true,
+    "require_partial_score_label": true,
+    "require_comparable_methodology": true,
+    "allow_silent_weight_changes": false,
+    "official_search_engine_metric": false
+  },
+  "budgets": {
+    "default_max_steps": 40,
+    "default_max_tool_calls": 20,
+    "default_max_runtime_minutes": 60,
+    "default_max_serp_queries_without_explicit_budget": 50,
+    "default_max_repair_iterations": 3,
+    "default_paid_provider_budget": 0,
+    "require_paid_budget_approval": true,
+    "stop_on_budget_exhaustion": true,
+    "persist_partial_results": true,
+    "avoid_repeated_environment_diagnostics": true
+  },
+  "claim_boundary": {
+    "accepted_evidence": [
+      "verified local smoke validation",
+      "verified provider parser fixtures",
+      "DataForSEO parser fixtures",
+      "provider capability audit",
+      "manual SERP and AI evidence imports",
+      "native web research with source provenance",
+      "SERP dry-run plans clearly labeled as plans",
+      "verified technical brief generator fixtures",
+      "URL enrichment permission checks",
+      "generated reports",
+      "SQLite persistence",
+      "schema validation",
+      "safe path validation",
+      "LLM accessibility contract validation",
+      "local competitor snapshot fixtures",
+      "parsing quality validation",
+      "n-gram outputs from sufficient verified content",
+      "content chunk specifications",
+      "placement strategy quality validation",
+      "project context collection fixtures",
+      "authorized previous research artifacts",
+      "verified cross-project evidence relationships"
+    ],
+    "pending_evidence": [
+      "live DataForSEO execution for the specific approved research scope",
+      "live Bing execution through a validated adapter",
+      "live execution of additional SEO providers",
+      "actual external AI responses and citations",
+      "actual Google AI Overview and AI Mode observations",
+      "live URL enrichment",
+      "independent workflow review",
+      "page-specific live HTTP and rendered accessibility evidence",
+      "live QFO provider evidence",
+      "verified competitor HTTP content extraction",
+      "actual external placement inclusion",
+      "actual publication or outreach acceptance",
+      "verified cross-project artifact access",
+      "runtime implementation of extended research capabilities"
+    ],
+    "forbidden_claims": [
+      "guaranteed AI citations",
+      "guaranteed organic search rankings",
+      "external placements secured without evidence",
+      "live provider collection when only fixtures exist",
+      "live provider collection when only dry-run plans exist",
+      "exact Google rankings from generic native web search",
+      "exact Bing rankings from generic native web search",
+      "technical brief generator execution when only fixture evidence exists",
+      "fully live-proven research while required evidence remains pending",
+      "live URL enrichment when only permission checks exist",
+      "independent review when only self-review exists",
+      "complete LLM accessibility when only robots.txt was checked",
+      "observed AI query fan-out when only analytical expansion exists",
+      "guaranteed AI citations from placement opportunities",
+      "existing external placement when only a draft card exists",
+      "completed accessibility audit when only context collection ran",
+      "robots or sitemap validation when only context collection ran",
+      "server bot accessibility based only on short robots tokens",
+      "access to unread files or databases",
+      "verified client relationships based only on previous research activity",
+      "verified authorship based only on technical implementation",
+      "verified commercial results without supporting data",
+      "independent recommendations based only on controlled client websites",
+      "production readiness before runtime validation",
+      "implemented provider integration based only on manifest declarations"
+    ],
+    "required_attribution_notice": null
+  },
+  "usage_license": {
+    "license_type": "Apache-2.0",
+    "spdx_identifier": "Apache-2.0",
+    "copyright_holder": "Raccoon SEO Studio",
+    "copyright_year": 2026,
+    "official_website": "https://raccoon-studio.com.ua/",
+    "license_file": "LICENSE",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "attribution_contract": "references/attribution-and-license.md",
+    "notice_file": "NOTICE.md",
+    "notice_is_additional_license_condition": false,
+    "suggested_attribution_is_optional": true,
+    "allowed_use": [
+      "Personal use",
+      "Commercial use",
+      "Educational use",
+      "Scientific use",
+      "Nonprofit use",
+      "Modification",
+      "Derivative works",
+      "Integration in SaaS and commercial software",
+      "Redistribution and sale, subject to Apache-2.0 terms"
+    ],
+    "restrictions": [
+      "Comply with Apache-2.0 terms",
+      "Protect confidential client data",
+      "Comply with applicable third-party licenses",
+      "Do not fabricate research evidence"
+    ],
+    "third_party_components": "Subject to their respective licenses and ownership rights",
+    "data_protection": "Subject to applicable data protection legislation including GDPR where applicable",
+    "warranty": "AS IS under Apache-2.0"
+  },
+  "topic_cluster_contract": {
+    "topic": "cluster or page label only",
+    "semantic_cluster_queries": "Confirmed query universe for formal measurement. Analytical expansions may be used for free local planning when labeled and must not be presented as observed demand.",
+    "allow_agent_generated_cluster": true,
+    "require_cluster_confirmation": false,
+    "allow_batch_confirmation": true,
+    "reuse_previously_confirmed_cluster": true,
+    "missing_cluster_behavior": "In an authorized autonomous request, prepare analytical query expansions from project context and continue available free research; label expansions as not observed demand. Confirm query scope before paid collection or formal comparative measurements.",
+    "legacy_seed_queries": "alias for semantic_cluster_queries only",
+    "post_context_sequence": "After successful deep project-context collection, complete or explicitly defer the separate site and target-page audit before downstream topic research."
+  },
+  "search_depth_contract": {
+    "depth": "Requested organic top-N URL count per query and search engine.",
+    "provider_specific_accounting": true,
+    "require_documented_endpoint_behavior": true,
+    "require_request_count_estimation": true,
+    "require_cost_estimation_for_paid_providers": true,
+    "allow_account_default_location": false,
+    "allow_unvalidated_location_id": false,
+    "allow_unapproved_paid_execution": false
+  },
+  "provider_execution_contract": {
+    "require_provider_capability_check": true,
+    "require_verified_adapter": true,
+    "require_market_validation": true,
+    "require_language_validation": true,
+    "require_credential_validation": true,
+    "require_budget_validation": true,
+    "require_rate_limit_compliance": true,
+    "require_provider_specific_concurrency_limits": true,
+    "require_raw_response_preservation": true,
+    "require_request_metadata_preservation": true,
+    "require_error_reporting": true,
+    "allow_automatic_paid_fallback": false,
+    "allow_native_web_fallback": true,
+    "allow_manual_import_fallback": true,
+    "allow_offline_analysis_fallback": true
+  },
+  "quality_gates": {
+    "require_market_consistency": true,
+    "require_language_consistency": true,
+    "require_provider_validation": true,
+    "require_evidence_validation": true,
+    "require_source_validation": true,
+    "require_calculation_validation": true,
+    "require_artifact_validation": true,
+    "require_scoring_consistency": true,
+    "require_evidence_deduplication": true,
+    "require_completion_audit": true,
+    "require_final_evidence_audit": true,
+    "require_limitations_disclosure": true,
+    "require_blocker_disclosure": true,
+    "allow_false_completion_claims": false,
+    "allow_unsupported_quality_claims": false,
+    "allow_partial_results": true,
+    "partial_results_require_explicit_status": true
+  },
+  "execution_statuses": [
+    "pending",
+    "running",
+    "completed",
+    "partially_completed",
+    "blocked",
+    "skipped",
+    "external_pending",
+    "quality_fail",
+    "quality_pass",
+    "ready_with_descopes"
+  ],
+  "resources": [
+    "canonical agent instructions",
+    "project configuration",
+    "runtime capability profile",
+    "verified provider documentation",
+    "project context records",
+    "confirmed semantic query clusters",
+    "authorized previous research artifacts",
+    "evidence registry",
+    "final evidence contract",
+    "quality validation rules",
+    "software license"
+  ],
+  "workflow": [
+    "Identify the requested website, business and research objective.",
+    "Load existing authorized project context and research artifacts.",
+    "Verify runtime capabilities only when necessary.",
+    "Determine project-specific markets and research languages.",
+    "Collect missing business context from authorized sources.",
+    "Run or explicitly defer separate technical and accessibility audits.",
+    "Establish the required semantic query scope.",
+    "Collect or import available verified search and AI evidence.",
+    "Normalize and deduplicate collected evidence.",
+    "Perform applicable analytical workflows.",
+    "Generate requested reports, technical briefs and structured artifacts.",
+    "Validate evidence, calculations, market consistency and completion status.",
+    "Persist results for future authorized research.",
+    "Return a consolidated final report with findings and material limitations."
+  ],
+  "permission_matrix": {
+    "project_context_collection": "Collect authorized product and business information without automatically mixing in accessibility audits.",
+    "native_web_research": "Allowed within the established public research scope.",
+    "local_analysis": "Allowed for accessible authorized files.",
+    "paid_provider_collection": "Explicit approval required.",
+    "cross_project_analysis": "Allowed only for authorized and actually accessible research artifacts.",
+    "external_publication": "Separate authorization required.",
+    "external_account_modification": "Separate authorization required.",
+    "credential_disclosure": "Denied."
+  },
+  "first_run_paths": {
+    "full": [
+      "environment_adaptation",
+      "project_and_brand_context",
+      "market_and_language_validation",
+      "site_and_target_page_audit",
+      "topic_plus_semantic_cluster_intake",
+      "search_and_ai_evidence_collection",
+      "content_plan",
+      "page_tz",
+      "monitoring",
+      "quality_validation",
+      "research_persistence"
+    ],
+    "fast": {
+      "allowed_when": "Project context already exists or the user explicitly chooses fast mode.",
+      "required_input": "Research objective and confirmed query scope when applicable.",
+      "reuse_existing_context": true,
+      "reuse_existing_evidence": true,
+      "repeat_environment_diagnostics": false,
+      "forbidden": "Do not represent unconfirmed analytical queries as verified search measurements."
+    },
+    "offline": {
+      "allowed_when": "Authorized local research artifacts or snapshots are available.",
+      "network_required": false,
+      "paid_api_required": false,
+      "reuse_existing_evidence": true,
+      "require_source_provenance": true,
+      "allow_live_measurement_claims": false
+    },
+    "cross_project": {
+      "allowed_when": "The user authorizes research across related projects.",
+      "require_actual_artifact_access": true,
+      "require_project_isolation": true,
+      "require_relationship_evidence": true,
+      "require_evidence_deduplication": true,
+      "repeat_completed_research": false
+    },
+    "brand_reputation": {
+      "implementation_status": "requires_runtime_validation",
+      "steps": [
+        "brand_identity_analysis",
+        "serm_analysis",
+        "orm_analysis",
+        "eeat_analysis",
+        "geo_aeo_visibility_analysis",
+        "competitor_reputation_analysis",
+        "reputation_risk_analysis",
+        "fixed_methodology_scoring",
+        "reputation_action_plan",
+        "quality_validation"
+      ]
+    }
+  },
+  "artifact_policy": {
+    "encoding": "UTF-8",
+    "preserve_raw_provider_data": true,
+    "preserve_user_imported_data": true,
+    "separate_raw_and_normalized_evidence": true,
+    "require_archive_integrity": true,
+    "require_checksum_validation": true,
+    "include_hidden_runtime_files": true,
+    "include_license_file": true,
+    "include_third_party_notices_when_required": true,
+    "mandatory_promotional_signature": false,
+    "mandatory_advertising_links": false,
+    "include_notice_file": true
+  },
+  "autonomous_execution": {
+    "default_mode": "autonomous",
+    "modes": [
+      "autonomous",
+      "interactive",
+      "targeted"
+    ],
+    "paid_provider_approval_required": true,
+    "external_write_approval_required": true,
+    "task_states": [
+      "PENDING",
+      "RUNNING",
+      "RETRY_PENDING",
+      "WAITING_HOST",
+      "COMPLETED",
+      "BLOCKED_EXTERNAL",
+      "FAILED",
+      "NOT_APPLICABLE"
+    ],
+    "host_invocation": "structured task request and result ingestion; automatic native invocation is host-dependent"
+  },
+  "semantic_query_policy": "Confirmed queries for formal measurement; analytical expansions are allowed for free research when labeled.",
+  "tagline": "Created in Ukraine. Open to the world.",
+  "license": {
+    "spdx_identifier": "Apache-2.0",
+    "file": "LICENSE",
+    "notice_file": "NOTICE.md"
+  }
+}

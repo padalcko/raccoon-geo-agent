@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "Template only. Actual approved live collect-serp writes collection_summary.json under geo_agent/data/raw/serp/<run_id>/. Template values are not research evidence.",
+  "run_id": "",
+  "provider": "",
+  "topic": "",
+  "topic_slug": "",
+  "network_approved": false,
+  "region": "",
+  "language": "",
+  "engines": [],
+  "depth": null,
+  "include_ai": false,
+  "load_async_ai_overview": false,
+  "planned_requests": null,
+  "serp_rows": null,
+  "ai_answer_rows": null,
+  "errors": [],
+  "generated_at": null
+}

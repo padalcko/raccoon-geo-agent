@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.py[cod]
+*.sqlite
+*.sqlite3
+*.db
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+racoon-euro-geo-agent-v1.0.1-development.zip
+racoon-euro-geo-agent-v1.0.1-development.zip.sha256
